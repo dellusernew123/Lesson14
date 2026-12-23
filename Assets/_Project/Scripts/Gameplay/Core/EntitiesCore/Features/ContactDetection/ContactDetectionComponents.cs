@@ -1,5 +1,4 @@
 ﻿using _Project.Scripts.Gameplay.Core.ReactiveVariable;
-using UnityEngine;
 
 namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ContactDetection
 {

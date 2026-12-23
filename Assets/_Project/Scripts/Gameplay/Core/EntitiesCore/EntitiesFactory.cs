@@ -1,7 +1,9 @@
 ﻿using _Project.Scripts.Gameplay.Core.Conditions;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Buffer;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Attack;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ContactDetection;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.DamageWhenTouched;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Energy;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.LifeCycle;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Movement;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Sensors;
@@ -55,7 +57,9 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore
                 .AddTakeDamageEvent(new ReactiveEvent<float>())
                 .AddContactsDetectingMask(1 << LayerMask.NameToLayer("Characters"))
                 .AddContactColliderBuffer(new Buffer<Collider>(64))
-                .AddContactEntitiesBuffer(new Buffer<Entity>(64));
+                .AddContactEntitiesBuffer(new Buffer<Entity>(64))
+                .AddEnergyCheckRequest(new ReactiveEvent())
+                .AddDetectContactsRequest(new ReactiveEvent());
 
             ICompositeCondition canApplyDamage = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false));
@@ -70,7 +74,10 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore
                 .AddSystem(new MakeAttackSystem())
                 .AddSystem(new DamageWhenTouchedSystem())
                 .AddSystem(new DeathSystem())
-                .AddSystem(new SelfReleaseOnDeathSystem(_entitiesLifeContext));
+                .AddSystem(new SelfReleaseOnDeathSystem(_entitiesLifeContext))
+                .AddSystem(new DetectContactsOnTeleportationSystem())
+                .AddSystem(new EnergyRegenerationSystem())
+                .AddSystem(new EnergySpendingSystem());
 
             _entitiesLifeContext.Add(entity);
 
