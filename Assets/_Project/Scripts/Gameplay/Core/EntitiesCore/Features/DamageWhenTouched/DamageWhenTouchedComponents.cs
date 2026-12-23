@@ -1,7 +1,7 @@
 ﻿using _Project.Scripts.Gameplay.Core.Conditions;
 using _Project.Scripts.Gameplay.Core.ReactiveVariable;
 
-namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ApplyDamage
+namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.DamageWhenTouched
 {
     public class TakeDamageRequest : IEntityComponent
     {

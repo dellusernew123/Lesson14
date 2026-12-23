@@ -1,10 +1,12 @@
 using _Project.Scripts.Gameplay.Core.Conditions;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Buffer;
-using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ApplyDamage;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Attack;
-using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.LifeCycle;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ContactDetection;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.DamageWhenTouched;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Energy;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Health;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Movement;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Sensors;
-using _Project.Scripts.Gameplay.Core.EntitiesCore.MovementFeature;
 using _Project.Scripts.Gameplay.Core.ReactiveVariable;
 using System;
 using UnityEngine;
@@ -68,11 +70,23 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore
         public Entity AddCurrentHealth(ReactiveVariable<Single> value)
             => AddComponent(new CurrentHealth() { Value = value });
 
+        public DetectContactsRequest DetectContactsRequestC => GetComponent<DetectContactsRequest>();
+        public ReactiveEvent DetectContactsRequest => DetectContactsRequestC.Value;
+
+        public Entity AddDetectContactsRequest(ReactiveEvent value)
+            => AddComponent(new DetectContactsRequest() { Value = value });
+
         public Energy EnergyC => GetComponent<Energy>();
         public ReactiveVariable<Single> Energy => EnergyC.Value;
 
         public Entity AddEnergy(ReactiveVariable<Single> value)
             => AddComponent(new Energy() { Value = value });
+
+        public EnergyCheckRequest EnergyCheckRequestC => GetComponent<EnergyCheckRequest>();
+        public ReactiveEvent EnergyCheckRequest => EnergyCheckRequestC.Value;
+
+        public Entity AddEnergyCheckRequest(ReactiveEvent value)
+            => AddComponent(new EnergyCheckRequest() { Value = value });
 
         public EnergyPriceForTeleportation EnergyPriceForTeleportationC => GetComponent<EnergyPriceForTeleportation>();
         public ReactiveVariable<Single> EnergyPriceForTeleportation => EnergyPriceForTeleportationC.Value;

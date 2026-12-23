@@ -8,6 +8,7 @@ public class Bootstrap : MonoBehaviour
     [SerializeField] private TestGameplay _testGameplay;
 
     [SerializeField] private Transform _playerStartPosition;
+
     private EntitiesLifeContext _entitiesLifeContext = new();
 
     private void Awake()

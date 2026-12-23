@@ -2,6 +2,7 @@
 using _Project.Scripts.Combined.CoreModules.AssetsManagement;
 using _Project.Scripts.Gameplay.Core.EntitiesCore;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Mono;
+using _Project.Scripts.Gameplay.Core.StateMachine.AI.States;
 using UnityEngine;
 
 namespace _Project.Scripts.Gameplay.Features
@@ -9,6 +10,8 @@ namespace _Project.Scripts.Gameplay.Features
     [Serializable]
     public class TestGameplay
     {
+        [SerializeField] private PlayerStates _playerStates;
+
         public TestGameplay(Transform playerStartPosition, EntitiesLifeContext entitiesLifeContext)
         {
             _playerStartPosition = playerStartPosition;

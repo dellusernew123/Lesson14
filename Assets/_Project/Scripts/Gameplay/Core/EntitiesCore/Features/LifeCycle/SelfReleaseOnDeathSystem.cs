@@ -2,7 +2,7 @@
 
 namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.LifeCycle
 {
-    public class SelfReleaseSystem : IInitializableSystem, IUpdatableSystem
+    public class SelfReleaseOnDeathSystem : IInitializableSystem, IUpdatableSystem
     {
         private readonly EntitiesLifeContext _entitiesLifeContext;
 
@@ -10,7 +10,7 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.LifeCycle
 
         private ReactiveVariable<bool> _isDead;
 
-        public SelfReleaseSystem(EntitiesLifeContext entitiesLifeContext)
+        public SelfReleaseOnDeathSystem(EntitiesLifeContext entitiesLifeContext)
         {
             _entitiesLifeContext = entitiesLifeContext;
         }

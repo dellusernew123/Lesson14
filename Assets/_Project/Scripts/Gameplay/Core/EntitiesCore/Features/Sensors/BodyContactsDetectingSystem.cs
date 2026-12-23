@@ -17,7 +17,9 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Sensors
 
         private ReactiveVariable<float> _attackRadius;
 
-        private ReactiveEvent<Vector3> _teleportationEvent;
+        private ReactiveEvent _detectContactsRequest;
+
+        // private ReactiveEvent<Vector3> _teleportationEvent;
         private ReactiveEvent _contactsDetectedEvent;
 
         private IDisposable _teleportationDisposable;
@@ -40,13 +42,15 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Sensors
             _body = entity.BodyCollider;
             _attackRadius = entity.AttackRadius;
 
-            _teleportationEvent = entity.MakeTeleportationEvent;
+            _detectContactsRequest = entity.DetectContactsRequest;
+
+            // _teleportationEvent = entity.MakeTeleportationEvent;
             _contactsDetectedEvent = entity.ContactsDetectedEvent;
 
-            _teleportationDisposable = _teleportationEvent.Subscribe(OnTeleportation);
+            _teleportationDisposable = _detectContactsRequest.Subscribe(OnTeleportation);
         }
 
-        private void OnTeleportation(Vector3 position)
+        private void OnTeleportation()
         {
             DetectColliders();
             ConvertCollidersToEntities();

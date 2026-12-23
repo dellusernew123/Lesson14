@@ -1,33 +1,8 @@
 ﻿using _Project.Scripts.Gameplay.Core.ReactiveVariable;
 using UnityEngine;
 
-namespace _Project.Scripts.Gameplay.Core.EntitiesCore.MovementFeature
+namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Movement
 {
-    public class Energy : IEntityComponent
-    {
-        public ReactiveVariable<float> Value;
-    }
-
-    public class MaxEnergy : IEntityComponent
-    {
-        public ReactiveVariable<float> Value;
-    }
-
-    public class MinEnergyForTeleportation : IEntityComponent
-    {
-        public ReactiveVariable<float> Value;
-    }
-
-    public class EnergyPriceForTeleportation : IEntityComponent
-    {
-        public ReactiveVariable<float> Value;
-    }
-
-    public class EnergyRegenerationTime : IEntityComponent
-    {
-        public ReactiveVariable<float> Value;
-    }
-
     public class TeleportationRadius : IEntityComponent
     {
         public ReactiveVariable<float> Value;

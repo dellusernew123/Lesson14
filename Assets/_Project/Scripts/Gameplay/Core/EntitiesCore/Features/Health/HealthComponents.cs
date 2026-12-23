@@ -1,6 +1,6 @@
 ﻿using _Project.Scripts.Gameplay.Core.ReactiveVariable;
 
-namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.LifeCycle
+namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Health
 {
     public class CurrentHealth : IEntityComponent
     {

@@ -3,9 +3,9 @@ using _Project.Scripts.Gameplay.Core.Conditions;
 using _Project.Scripts.Gameplay.Core.ReactiveVariable;
 using UnityEngine;
 
-namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ApplyDamage
+namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.DamageWhenTouched
 {
-    public class DamageSystem : IInitializableSystem, IDisposableSystem
+    public class DamageWhenTouchedSystem : IInitializableSystem, IDisposableSystem
     {
         private ReactiveEvent<float> _damageRequest;
         private ReactiveEvent<float> _damageEvent;
@@ -18,6 +18,10 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ApplyDamage
         public void OnInit(Entity entity)
         {
             _damageRequest = entity.TakeDamageRequest;
+            
+            if (entity.HasComponent<TakeDamageRequest>() == false)
+                throw new NullReferenceException("DamageRequest is null");
+            
             _damageEvent = entity.TakeDamageEvent;
 
             _health = entity.CurrentHealth;
@@ -35,11 +39,12 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ApplyDamage
         {
             if (damage < 0)
                 throw new ArgumentOutOfRangeException(nameof(damage), damage, "Value cannot be negative.");
+            
+            if (_damageRequest == null)
+                throw new NullReferenceException("DamageRequest is null");
 
             if (_canApplyDamage.Evaluate() == false)
                 return;
-
-            _health.Value = Mathf.Max(_health.Value - damage, 0);
 
             float appliedDamage = Mathf.Min(damage, _health.Value);
 

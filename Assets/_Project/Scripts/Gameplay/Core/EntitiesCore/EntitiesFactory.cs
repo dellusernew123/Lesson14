@@ -1,11 +1,11 @@
 ﻿using _Project.Scripts.Gameplay.Core.Conditions;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Buffer;
-using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.ApplyDamage;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Attack;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.DamageWhenTouched;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.LifeCycle;
+using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Movement;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Features.Sensors;
 using _Project.Scripts.Gameplay.Core.EntitiesCore.Mono;
-using _Project.Scripts.Gameplay.Core.EntitiesCore.MovementFeature.RigidbodySystems.Mover;
 using _Project.Scripts.Gameplay.Core.ReactiveVariable;
 using UnityEngine;
 
@@ -68,9 +68,9 @@ namespace _Project.Scripts.Gameplay.Core.EntitiesCore
                 .AddSystem(new TeleportationMovementSystem())
                 .AddSystem(new BodyContactsDetectingSystem(_collidersRegistryService))
                 .AddSystem(new MakeAttackSystem())
-                .AddSystem(new DamageSystem())
+                .AddSystem(new DamageWhenTouchedSystem())
                 .AddSystem(new DeathSystem())
-                .AddSystem(new SelfReleaseSystem(_entitiesLifeContext));
+                .AddSystem(new SelfReleaseOnDeathSystem(_entitiesLifeContext));
 
             _entitiesLifeContext.Add(entity);
 
